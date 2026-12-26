@@ -1,0 +1,106 @@
+record_now:
+  name: Avvia registrazione immediata
+  description: Avvia la registrazione immediata del canale attualmente sintonizzato sul decoder Enigma2.
+  target:
+    entity:
+      integration: enigma2_marcor
+      domain: media_player
+  fields:
+    mode:
+      name: Modalità
+      description: Registra l'evento corrente oppure a tempo indeterminato.
+      default: current
+      selector:
+        select:
+          options:
+            - label: Evento corrente
+              value: current
+            - label: Tempo indeterminato
+              value: indefinite
+
+stop_recording:
+  name: Ferma registrazione
+  description: Interrompe ed elimina eventuali timer di registrazione attualmente in corso sul decoder Enigma2.
+  target:
+    entity:
+      integration: enigma2_marcor
+      domain: media_player
+
+send_key:
+  name: Invia tasto telecomando
+  description: Invia un codice tasto Linux input (OpenWebif /web/remotecontrol) al decoder (es. 119=Pause/Timeshift, 207=Play, 164=Play/Pause, 128=Stop, 167=Rec).
+  target:
+    entity:
+      integration: enigma2_marcor
+      domain: media_player
+  fields:
+    command:
+      name: Codice tasto
+      description: Codice numerico del tasto OpenWebif.
+      required: true
+      example: 119
+      selector:
+        number:
+          min: 1
+          max: 999
+          mode: box
+
+send_message:
+  name: Invia notifica sullo schermo TV
+  description: Mostra un messaggio OSD tramite OpenWebif sullo schermo della TV.
+  target:
+    entity:
+      integration: enigma2_marcor
+      domain: media_player
+  fields:
+    message:
+      name: Messaggio
+      description: Testo da mostrare sullo schermo.
+      required: true
+      example: "Ciao!"
+      selector:
+        text:
+    display_time:
+      name: Durata (secondi)
+      default: 20
+      selector:
+        number:
+          min: 1
+          max: 120
+          mode: box
+    message_type:
+      name: Tipo messaggio
+      default: "2"
+      selector:
+        select:
+          options:
+            - label: Yes/No
+              value: "0"
+            - label: Info
+              value: "1"
+            - label: Messaggio
+              value: "2"
+            - label: Attenzione
+              value: "3"
+
+download_recording:
+  name: Scarica registrazione in locale
+  description: Scarica una registrazione dal decoder Enigma2 (/web/movielist) nella cartella locale di Home Assistant (default /media/enigma2_recordings).
+  target:
+    entity:
+      integration: enigma2_marcor
+      domain: media_player
+  fields:
+    filename:
+      name: Percorso file sul decoder
+      description: Valore 'filename' preso dall'attributo 'recordings' del sensore Registrazioni salvate.
+      required: true
+      example: "/hdd/movie/20261226 2035 - Rai 1 - Affari tuoi.ts"
+      selector:
+        text:
+    destination_dir:
+      name: Cartella di destinazione
+      description: Cartella locale su Home Assistant (default /media/enigma2_recordings).
+      default: "/media/enigma2_recordings"
+      selector:
+        text:

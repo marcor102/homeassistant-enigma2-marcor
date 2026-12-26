@@ -1,0 +1,14 @@
+{
+  "domain": "enigma2_marcor",
+  "name": "Enigma2 (MarCor)",
+  "version": "1.0.0",
+  "config_flow": true,
+  "documentation": "https://github.com/marcor102/homeassistant-enigma2-marcor",
+  "issue_tracker": "https://github.com/marcor102/homeassistant-enigma2-marcor/issues",
+  "dependencies": [],
+  "after_dependencies": [],
+  "codeowners": ["@marcor102"],
+  "iot_class": "local_polling",
+  "integration_type": "device",
+  "requirements": []
+}

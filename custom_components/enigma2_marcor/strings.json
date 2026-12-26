@@ -1,0 +1,56 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Enigma2 Receiver",
+        "description": "Configure your Enigma2 / OpenWebif set-top box (e.g. Zgemma H7).",
+        "data": {
+          "name": "Name",
+          "host": "Host / IP address",
+          "port": "OpenWebif port",
+          "username": "Username",
+          "password": "Password",
+          "timeout": "Timeout (seconds)",
+          "scan_interval": "Polling interval (seconds)",
+          "picon_mode": "Default media player image",
+          "bouquet": "Bouquet reference (optional)"
+        },
+        "data_description": {
+          "timeout": "Maximum time to wait for a response from the receiver before aborting the request (default: 10 s).",
+          "scan_interval": "How often Home Assistant polls the receiver for state, EPG, and timers (default: 10 s).",
+          "picon_mode": "Choose 'screenshot' for live TV capture (/grab) or 'picon' for the channel logo.",
+          "bouquet": "Leave empty to use the first bouquet. Example: 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet — find yours at http://<IP>/web/getservices"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to the Enigma2 receiver. Check IP, port, and credentials.",
+      "invalid_auth": "Invalid username or password.",
+      "unknown": "Unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This Enigma2 receiver is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Enigma2 (MarCor) Options",
+        "data": {
+          "username": "Username",
+          "password": "Password",
+          "timeout": "Timeout (seconds)",
+          "scan_interval": "Polling interval (seconds)",
+          "picon_mode": "Default media player image",
+          "bouquet": "Bouquet reference (optional)"
+        },
+        "data_description": {
+          "timeout": "Maximum time to wait for a response from the receiver before aborting the request (default: 10 s).",
+          "scan_interval": "How often Home Assistant polls the receiver for state, EPG, and timers (default: 10 s).",
+          "picon_mode": "Choose 'screenshot' for live TV capture (/grab) or 'picon' for the channel logo.",
+          "bouquet": "Leave empty to use the first bouquet. Example: 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet — find yours at http://<IP>/web/getservices"
+        }
+      }
+    }
+  }
+}

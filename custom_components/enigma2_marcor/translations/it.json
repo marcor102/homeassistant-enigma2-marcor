@@ -1,0 +1,56 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Collega decoder Enigma2",
+        "description": "Configura il tuo decoder Enigma2 / OpenWebif (es. Zgemma H7).",
+        "data": {
+          "name": "Nome",
+          "host": "Indirizzo IP / Host",
+          "port": "Porta OpenWebif",
+          "username": "Utente",
+          "password": "Password",
+          "timeout": "Timeout (secondi)",
+          "scan_interval": "Intervallo aggiornamento (secondi)",
+          "picon_mode": "Immagine predefinita nel media player",
+          "bouquet": "Riferimento bouquet (opzionale)"
+        },
+        "data_description": {
+          "timeout": "Tempo massimo di attesa per ogni risposta del decoder prima di annullare la richiesta (predefinito: 10 s).",
+          "scan_interval": "Ogni quanti secondi Home Assistant aggiorna stato, EPG e timer del decoder (predefinito: 10 s).",
+          "picon_mode": "Scegli 'screenshot' per lo screenshot live della TV (/grab) oppure 'picon' per il logo del canale.",
+          "bouquet": "Lascia vuoto per usare il primo bouquet. Esempio: 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet — per trovarlo apri http://<IP>/web/getservices"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossibile connettersi al decoder. Verifica IP, porta e credenziali.",
+      "invalid_auth": "Utente o password non validi.",
+      "unknown": "Errore imprevisto."
+    },
+    "abort": {
+      "already_configured": "Questo decoder Enigma2 è già configurato."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni Enigma2 (MarCor)",
+        "data": {
+          "username": "Utente",
+          "password": "Password",
+          "timeout": "Timeout (secondi)",
+          "scan_interval": "Intervallo aggiornamento (secondi)",
+          "picon_mode": "Immagine predefinita nel media player",
+          "bouquet": "Riferimento bouquet (opzionale)"
+        },
+        "data_description": {
+          "timeout": "Tempo massimo di attesa per ogni risposta del decoder prima di annullare la richiesta (predefinito: 10 s).",
+          "scan_interval": "Ogni quanti secondi Home Assistant aggiorna stato, EPG e timer del decoder (predefinito: 10 s).",
+          "picon_mode": "Scegli 'screenshot' per lo screenshot live della TV (/grab) oppure 'picon' per il logo del canale.",
+          "bouquet": "Lascia vuoto per usare il primo bouquet. Esempio: 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet — per trovarlo apri http://<IP>/web/getservices"
+        }
+      }
+    }
+  }
+}
