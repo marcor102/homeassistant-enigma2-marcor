@@ -1,4 +1,4 @@
-# Enigma2 (MarCor) — Home Assistant Custom Integration
+# Enigma2 (SAT Decoder) — Home Assistant Custom Integration [MarCor]
 
 Local polling integration for Enigma2 / OpenWebif set-top boxes (e.g. Zgemma H7) featuring:
 
