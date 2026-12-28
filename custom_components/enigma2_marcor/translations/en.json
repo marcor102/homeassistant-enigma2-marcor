@@ -19,7 +19,7 @@
           "timeout": "Maximum time to wait for a response from the receiver before aborting the request (default: 10 s).",
           "scan_interval": "How often Home Assistant polls the receiver for state, EPG, and timers (default: 10 s).",
           "picon_mode": "Choose 'screenshot' for live TV capture (/grab) or 'picon' for the channel logo.",
-          "bouquet": "Leave empty to use the first bouquet. Example: 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet — find yours at http://<IP>/web/getservices"
+          "bouquet": "Leave empty to use the first bouquet. Example: 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet — find yours at http://IP_ADDRESS/web/getservices"
         }
       }
     },
@@ -48,7 +48,7 @@
           "timeout": "Maximum time to wait for a response from the receiver before aborting the request (default: 10 s).",
           "scan_interval": "How often Home Assistant polls the receiver for state, EPG, and timers (default: 10 s).",
           "picon_mode": "Choose 'screenshot' for live TV capture (/grab) or 'picon' for the channel logo.",
-          "bouquet": "Leave empty to use the first bouquet. Example: 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet — find yours at http://<IP>/web/getservices"
+          "bouquet": "Leave empty to use the first bouquet. Example: 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet — find yours at http://IP_ADDRESS/web/getservices"
         }
       }
     }

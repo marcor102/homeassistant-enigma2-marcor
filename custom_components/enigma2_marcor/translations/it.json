@@ -19,7 +19,7 @@
           "timeout": "Tempo massimo di attesa per ogni risposta del decoder prima di annullare la richiesta (predefinito: 10 s).",
           "scan_interval": "Ogni quanti secondi Home Assistant aggiorna stato, EPG e timer del decoder (predefinito: 10 s).",
           "picon_mode": "Scegli 'screenshot' per lo screenshot live della TV (/grab) oppure 'picon' per il logo del canale.",
-          "bouquet": "Lascia vuoto per usare il primo bouquet. Esempio: 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet — per trovarlo apri http://<IP>/web/getservices"
+          "bouquet": "Lascia vuoto per usare il primo bouquet. Esempio: 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet — per trovarlo apri http://INDIRIZZO_IP/web/getservices"
         }
       }
     },
@@ -48,7 +48,7 @@
           "timeout": "Tempo massimo di attesa per ogni risposta del decoder prima di annullare la richiesta (predefinito: 10 s).",
           "scan_interval": "Ogni quanti secondi Home Assistant aggiorna stato, EPG e timer del decoder (predefinito: 10 s).",
           "picon_mode": "Scegli 'screenshot' per lo screenshot live della TV (/grab) oppure 'picon' per il logo del canale.",
-          "bouquet": "Lascia vuoto per usare il primo bouquet. Esempio: 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet — per trovarlo apri http://<IP>/web/getservices"
+          "bouquet": "Lascia vuoto per usare il primo bouquet. Esempio: 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet — per trovarlo apri http://INDIRIZZO_IP/web/getservices"
         }
       }
     }
