@@ -7,6 +7,7 @@ DOMAIN = "enigma2_marcor"
 PLATFORMS: list[Platform] = [
     Platform.MEDIA_PLAYER,
     Platform.CAMERA,
+    Platform.IMAGE,
     Platform.BINARY_SENSOR,
     Platform.SENSOR,
     Platform.BUTTON,

@@ -1,4 +1,10 @@
-"""Media player platform for Enigma2 (MarCor)."""
+"""Media player platform for Enigma2 (MarCor).
+
+Version: 1.2.0
+Changes:
+- In picon mode, resolve channel logo via local cache -> OpenWebif -> GitHub (picons/picons)
+  before falling back to live /grab screenshot, preserving detected content_type.
+"""
 
 from __future__ import annotations
 
@@ -162,23 +168,46 @@ class Enigma2MediaPlayer(CoordinatorEntity[Enigma2Coordinator], MediaPlayerEntit
 
     @property
     def media_image_url(self) -> str | None:
-        # Note: HA fetches this server-side via proxy.
-        # Returning None when auth is required avoids exposing credentials in URLs;
-        # use the authenticated camera entity or async_get_media_image instead.
-        return None
+        """Return credential-free image URL so HA enables entity_picture proxy."""
+        if self.coordinator.data.get("power_on") is not True:
+            return None
+        if self.coordinator.picon_mode == "screenshot":
+            return self.coordinator.data.get("screenshot_url")
+        return self.coordinator.data.get("picon_url")
+
+    @property
+    def media_image_remotely_accessible(self) -> bool:
+        """Always proxy images server-side via async_get_media_image."""
+        return False
+
+    @property
+    def media_image_hash(self) -> str | None:
+        """Bust image cache on channel change (and every ~30s in screenshot mode)."""
+        service_ref = self.coordinator.data.get("service_ref")
+        if not service_ref or self.coordinator.data.get("power_on") is not True:
+            return None
+        safe_ref = service_ref.split("::", 1)[0].replace(":", "_")
+        if self.coordinator.picon_mode == "screenshot":
+            pos = self.media_position or 0
+            return f"{safe_ref}_{pos // 30}"
+        return safe_ref
 
     async def async_get_media_image(self) -> tuple[bytes | None, str | None]:
-        """Fetch screenshot or picon securely through the authenticated aiohttp session."""
+        """Fetch screenshot or picon securely (fallback to online picon then screenshot)."""
         service_ref = self.coordinator.data.get("service_ref")
         if not service_ref:
             return None, None
         if self.coordinator.picon_mode == "screenshot":
             img = await self.coordinator.client.async_fetch_screenshot(service_ref)
-        else:
-            img = await self.coordinator.client.async_fetch_picon(service_ref)
-        if img:
-            return img, "image/png"
-        return None, None
+            return (img, "image/png") if img else (None, None)
+
+        service_name = self.coordinator.data.get("service_name", "")
+        result = await self.coordinator.client.async_fetch_picon_with_type(service_ref, service_name)
+        if result:
+            return result
+        # IPTV / XStreamity channels often have no picon -> fall back to live grab
+        img = await self.coordinator.client.async_fetch_screenshot(service_ref)
+        return (img, "image/png") if img else (None, None)
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:

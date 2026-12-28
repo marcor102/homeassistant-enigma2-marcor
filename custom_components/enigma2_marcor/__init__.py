@@ -1,4 +1,10 @@
-"""The Enigma2 (MarCor) integration."""
+"""The Enigma2 (MarCor) integration.
+
+Version: 1.2.0
+Changes vs 1.0.0:
+- 1.1.0: Added image (Picon) entity, Standby/Muted binary sensors, and EPG remaining/start/end sensors.
+- 1.2.0: Configured local picon cache/override directory (/config/www/picon) on Enigma2Client.
+"""
 
 from __future__ import annotations
 
@@ -52,6 +58,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: Enigma2ConfigEntry) -> b
         username=username,
         password=password,
         timeout=timeout,
+        picon_dir=hass.config.path("www", "picon"),
     )
 
     coordinator = Enigma2Coordinator(

@@ -1,7 +1,7 @@
 {
   "domain": "enigma2_marcor",
   "name": "Enigma2 (MarCor)",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "config_flow": true,
   "documentation": "https://github.com/marcor102/homeassistant-enigma2-marcor",
   "issue_tracker": "https://github.com/marcor102/homeassistant-enigma2-marcor/issues",

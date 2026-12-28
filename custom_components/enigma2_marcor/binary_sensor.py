@@ -18,7 +18,13 @@ async def async_setup_entry(
 ) -> None:
     """Set up Enigma2 binary sensors."""
     coordinator = entry.runtime_data
-    async_add_entities([Enigma2RecordingBinarySensor(coordinator)])
+    async_add_entities(
+        [
+            Enigma2RecordingBinarySensor(coordinator),
+            Enigma2StandbyBinarySensor(coordinator),
+            Enigma2MutedBinarySensor(coordinator),
+        ]
+    )
 
 
 class Enigma2RecordingBinarySensor(CoordinatorEntity[Enigma2Coordinator], BinarySensorEntity):
@@ -43,3 +49,40 @@ class Enigma2RecordingBinarySensor(CoordinatorEntity[Enigma2Coordinator], Binary
             "recording_title": self.coordinator.data.get("recording_title", ""),
             "recording_timers": self.coordinator.data.get("recording_timers", []),
         }
+
+
+class Enigma2StandbyBinarySensor(CoordinatorEntity[Enigma2Coordinator], BinarySensorEntity):
+    """Binary sensor indicating whether the receiver is in standby."""
+
+    _attr_has_entity_name = True
+    _attr_name = "Standby"
+    _attr_icon = "mdi:power-standby"
+
+    def __init__(self, coordinator: Enigma2Coordinator) -> None:
+        super().__init__(coordinator)
+        self._attr_unique_id = f"{coordinator.receiver_unique_id}_standby"
+        self._attr_device_info = coordinator.device_info
+
+    @property
+    def is_on(self) -> bool | None:
+        power_on = self.coordinator.data.get("power_on")
+        if power_on is None:
+            return None
+        return not power_on
+
+
+class Enigma2MutedBinarySensor(CoordinatorEntity[Enigma2Coordinator], BinarySensorEntity):
+    """Binary sensor indicating whether the receiver audio is muted."""
+
+    _attr_has_entity_name = True
+    _attr_name = "Muto"
+    _attr_icon = "mdi:volume-off"
+
+    def __init__(self, coordinator: Enigma2Coordinator) -> None:
+        super().__init__(coordinator)
+        self._attr_unique_id = f"{coordinator.receiver_unique_id}_muted"
+        self._attr_device_info = coordinator.device_info
+
+    @property
+    def is_on(self) -> bool | None:
+        return self.coordinator.data.get("muted")

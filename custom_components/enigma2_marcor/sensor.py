@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
 
-from homeassistant.components.sensor import SensorEntity
+from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
+from homeassistant.const import UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.util import dt as dt_util
 
 from . import Enigma2ConfigEntry
 from .coordinator import Enigma2Coordinator
@@ -25,6 +28,9 @@ async def async_setup_entry(
             Enigma2TimersSensor(coordinator),
             Enigma2RecordingsSensor(coordinator),
             Enigma2CurrentProgramSensor(coordinator),
+            Enigma2RemainingTimeSensor(coordinator),
+            Enigma2StartTimeSensor(coordinator),
+            Enigma2EndTimeSensor(coordinator),
         ]
     )
 
@@ -99,3 +105,78 @@ class Enigma2CurrentProgramSensor(CoordinatorEntity[Enigma2Coordinator], SensorE
             "description_extended": epg.get("description_extended", ""),
             "stream_url": self.coordinator.data.get("stream_url"),
         }
+
+
+class Enigma2RemainingTimeSensor(CoordinatorEntity[Enigma2Coordinator], SensorEntity):
+    """Sensor showing remaining minutes of the current EPG program."""
+
+    _attr_has_entity_name = True
+    _attr_name = "Tempo rimanente"
+    _attr_icon = "mdi:clock-end"
+    _attr_native_unit_of_measurement = UnitOfTime.MINUTES
+
+    def __init__(self, coordinator: Enigma2Coordinator) -> None:
+        super().__init__(coordinator)
+        self._attr_unique_id = f"{coordinator.receiver_unique_id}_remaining_time"
+        self._attr_device_info = coordinator.device_info
+
+    @property
+    def native_value(self) -> int | None:
+        if self.coordinator.data.get("power_on") is not True:
+            return None
+        epg = self.coordinator.data.get("epg", {})
+        start = epg.get("start")
+        duration = epg.get("duration")
+        current = epg.get("current_time")
+        if start is None or duration is None or current is None:
+            return None
+        elapsed = max(0, min(current - start, duration))
+        return max(0, round((duration - elapsed) / 60))
+
+
+class Enigma2StartTimeSensor(CoordinatorEntity[Enigma2Coordinator], SensorEntity):
+    """Timestamp sensor showing start time of the current EPG program."""
+
+    _attr_has_entity_name = True
+    _attr_name = "Ora inizio"
+    _attr_icon = "mdi:clock-start"
+    _attr_device_class = SensorDeviceClass.TIMESTAMP
+
+    def __init__(self, coordinator: Enigma2Coordinator) -> None:
+        super().__init__(coordinator)
+        self._attr_unique_id = f"{coordinator.receiver_unique_id}_epg_start"
+        self._attr_device_info = coordinator.device_info
+
+    @property
+    def native_value(self) -> datetime | None:
+        if self.coordinator.data.get("power_on") is not True:
+            return None
+        start = self.coordinator.data.get("epg", {}).get("start")
+        if start is None:
+            return None
+        return dt_util.utc_from_timestamp(start)
+
+
+class Enigma2EndTimeSensor(CoordinatorEntity[Enigma2Coordinator], SensorEntity):
+    """Timestamp sensor showing end time of the current EPG program."""
+
+    _attr_has_entity_name = True
+    _attr_name = "Ora fine"
+    _attr_icon = "mdi:clock-outline"
+    _attr_device_class = SensorDeviceClass.TIMESTAMP
+
+    def __init__(self, coordinator: Enigma2Coordinator) -> None:
+        super().__init__(coordinator)
+        self._attr_unique_id = f"{coordinator.receiver_unique_id}_epg_end"
+        self._attr_device_info = coordinator.device_info
+
+    @property
+    def native_value(self) -> datetime | None:
+        if self.coordinator.data.get("power_on") is not True:
+            return None
+        epg = self.coordinator.data.get("epg", {})
+        start = epg.get("start")
+        duration = epg.get("duration")
+        if start is None or duration is None:
+            return None
+        return dt_util.utc_from_timestamp(start + duration)
