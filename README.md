@@ -1,5 +1,7 @@
 # Enigma2 (SAT Decoder) — Home Assistant Custom Integration [MarCor]
 
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+[![license](https://img.shields.io/github/license/marcor102/homeassistant-enigma2-marcor)](LICENSE)
 Local polling integration for Enigma2 / OpenWebif set-top boxes (e.g. Zgemma H7) featuring:
 
 - **UI Configuration (`config_flow.py` + `OptionsFlow`)** — no credentials or configuration required in YAML
